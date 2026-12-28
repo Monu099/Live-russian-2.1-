@@ -2,7 +2,7 @@
 
 Android client source for Brevo Mobile.
 
-Current app version: `0.8.2.114` (version code `218`).
+Current app version: `0.8.2.115` (version code `219`).
 
 ## Build
 
