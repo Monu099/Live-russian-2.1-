@@ -2,6 +2,8 @@
 
 Android client source for Brevo Mobile.
 
+Current app version: `0.8.2.114` (version code `218`).
+
 ## Build
 
 Use Android SDK platform 34, NDK 27.2.12479018, CMake 3.22.1, and run:
