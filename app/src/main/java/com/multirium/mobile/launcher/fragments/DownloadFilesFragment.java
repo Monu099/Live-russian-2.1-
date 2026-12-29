@@ -50,19 +50,19 @@ public class DownloadFilesFragment extends Fragment {
     private void startDownload() {
         Context context = requireContext();
         if (Utils.isGameInstalled()) {
-            binding.loadingText.setText("Файлы игры уже установлены.");
+            binding.loadingText.setText("Game files are already installed.");
             return;
         }
 
         File downloads = context.getExternalFilesDir(null);
         if (downloads == null || (!downloads.isDirectory() && !downloads.mkdirs())) {
-            showFailure("Не удалось открыть папку для файлов игры.");
+            showFailure("Could not open the game files folder.");
             return;
         }
 
         File zipFile = new File(downloads, "cache.zip");
         if (zipFile.exists() && !zipFile.delete()) {
-            showFailure("Не удалось удалить предыдущую загрузку.");
+            showFailure("Could not remove the previous download.");
             return;
         }
 
@@ -85,7 +85,7 @@ public class DownloadFilesFragment extends Fragment {
                         int percent = totalBytes > 0
                                 ? (int) (soFarBytes * 100L / totalBytes)
                                 : 0;
-                        current.loadingText.setText("Загрузка файлов игры...");
+                        current.loadingText.setText("Downloading game files...");
                         current.loadingPercent.setText(percent + "%");
                         current.progressBar.setProgress(percent);
                     }
@@ -94,7 +94,7 @@ public class DownloadFilesFragment extends Fragment {
                     protected void completed(BaseDownloadTask task) {
                         LauncherDownloadBinding current = binding;
                         if (current == null) return;
-                        current.loadingText.setText("Проверка и распаковка...");
+                        current.loadingText.setText("Verifying and extracting...");
                         current.loadingPercent.setText("2/2");
                         unzipAsync(task.getTargetFilePath());
                     }
@@ -105,7 +105,7 @@ public class DownloadFilesFragment extends Fragment {
                             Throwable e
                     ) {
                         android.util.Log.e("BREVO_CACHE", "Game files download failed", e);
-                        showFailure("Не удалось загрузить файлы игры. Проверьте ссылку и подключение.");
+                        showFailure("Could not download game files. Check the link and your connection.");
                     }
                 }).start();
     }
@@ -142,7 +142,7 @@ public class DownloadFilesFragment extends Fragment {
                     if (!isAdded() || binding == null) return;
                     Toast.makeText(
                             activity,
-                            "Игра успешно установлена!",
+                            "Game installed successfully!",
                             Toast.LENGTH_SHORT
                     ).show();
 
@@ -155,7 +155,7 @@ public class DownloadFilesFragment extends Fragment {
             } catch (Exception e) {
                 android.util.Log.e("BREVO_CACHE", "Game archive extraction failed", e);
                 activity.runOnUiThread(() -> showFailure(
-                        "Архив игры поврежден или ссылка загрузки недействительна."
+                        "The game archive is damaged or the download link is invalid."
                 ));
             }
         }, "brevo-game-cache-install").start();

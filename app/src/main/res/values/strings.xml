@@ -27,67 +27,66 @@
     <string name="abc_shareactionprovider_share_with">Share with</string>
     <string name="abc_shareactionprovider_share_with_application">Share with %s</string>
     <string name="abc_toolbar_collapse_description">Collapse</string>
-    <string name="account_apartment_title">Квартира</string>
-    <string name="account_back_button">назад</string>
-    <string name="account_bank_money_title">Денег в банке</string>
-    <string name="select_spawn_desc">Укажите одно из доступных мест, где вы хотели бы появится</string>
-    <string name="exit_pos_title">Место выхода</string>
-    <string name="select_pos">ВЫБРАТЬ МЕСТО</string>
-    <string name="select_spawn_title">Выберите место появления</string>
+    <string name="account_apartment_title">Apartment</string>
+    <string name="account_back_button">Back</string>
+    <string name="account_bank_money_title">Bank balance</string>
+    <string name="select_spawn_desc">Choose one of the available spawn locations</string>
+    <string name="exit_pos_title">Exit location</string>
+    <string name="select_pos">CHOOSE LOCATION</string>
+    <string name="select_spawn_title">Choose a spawn location</string>
 
-    <string name="azs">Заправочная станция</string>
-    <string name="input_fuel">Введите кол-во топлива</string>
-    <string name="full">ПОЛНЫЙ</string>
-    <string name="max_fuel_in_vehicle">Вместимость вашего бака</string>
-    <string name="azs_releaze_price">Стоимость заправки</string>
+    <string name="azs">Gas station</string>
+    <string name="input_fuel">Enter fuel amount</string>
+    <string name="full">FULL</string>
+    <string name="max_fuel_in_vehicle">Fuel tank capacity</string>
+    <string name="azs_releaze_price">Refueling cost</string>
 
-    <string name="buy_car_number">Покупка гос.номера</string>
+    <string name="buy_car_number">Buy a license plate</string>
     <string name="example_ru_num">x777am 777</string>
     <string name="example_ua_num">AA 7777 AA</string>
     <string name="example_by_num">1234 AB-7</string>
     <string name="example_kz_num">444epa 77</string>
-    <string name="buy_number_price">Номерные знаки\t\t\t\t <font color='#6BFF73'>₽ 5,000</font></string>
-    <string name="change_number_price">Прокрут номера\t\t <font color='#6BFF73'>₽ 1,500</font></string>
+    <string name="buy_number_price">License plate\t\t\t\t <font color='#6BFF73'>₽ 5,000</font></string>
+    <string name="change_number_price">Reroll plate\t\t <font color='#6BFF73'>₽ 1,500</font></string>
 
-    <string name="account_business_title">Бизнес</string>
+    <string name="account_business_title">Business</string>
     <string name="account_choose_server_button_title">Brevo Mobile</string>
-    <string name="account_home_title">Дом</string>
-    <string name="account_level_title">Уровень</string>
+    <string name="account_home_title">Home</string>
+    <string name="account_level_title">Level</string>
     <string name="account_name">Denny</string>
-    <string name="account_played_hours">отыграно часов</string>
+    <string name="account_played_hours">hours played</string>
     <string name="account_surname">Walker</string>
-    <string name="account_title">личный кабинет</string>
-    <string name="account_users_count">персонаж 7 из 30</string>
-    <string name="account_wallet_money_title">Наличные</string>
-    <string name="ads">объявления</string>
+    <string name="account_title">account</string>
+    <string name="account_users_count">character 7 of 30</string>
+    <string name="account_wallet_money_title">Cash</string>
+    <string name="ads">Ads</string>
     <string name="androidx_startup">androidx.startup</string>
     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="arrow_left">&lt;</string>
-    <string name="auth_login_back_button">Назад</string>
-    <string name="auth_login_continue_button">Продолжить</string>
-    <string name="auth_login_enter_login">Введите логин</string>
-    <string name="auth_login_enter_login_password">"Введите логин и пароль от аккаунта для продолжения
-авторизации"</string>
-    <string name="auth_login_enter_password">Введите пароль</string>
-    <string name="auth_login_fill_in_data_below">Заполните данные указанные в полях ниже</string>
-    <string name="auth_login_registration_via_login">{FFFFFF}Регистрация через {FFC23F}логин</string>
-    <string name="auth_login_repeat_password">Повторите пароль</string>
-    <string name="auth_variant_description">Выберите способ авторизации</string>
-    <string name="auth_variant_guest">Гость</string>
-    <string name="auth_variant_guest_attention">"Невозможно восстановление
-аккаунта при смене,
-обновлении устройства
-или удалении приложения"</string>
-    <string name="auth_variant_login">Логин</string>
-    <string name="auth_variant_title">Авторизация аккаунта</string>
-    <string name="auth_variant_vk">ВКонтакте</string>
+    <string name="auth_login_back_button">Back</string>
+    <string name="auth_login_continue_button">Continue</string>
+    <string name="auth_login_enter_login">Enter username</string>
+    <string name="auth_login_enter_login_password">"Enter your account username and password
+to continue signing in"</string>
+    <string name="auth_login_enter_password">Enter password</string>
+    <string name="auth_login_fill_in_data_below">Fill in the fields below</string>
+    <string name="auth_login_registration_via_login">{FFFFFF}Sign up with {FFC23F}username</string>
+    <string name="auth_login_repeat_password">Repeat password</string>
+    <string name="auth_variant_description">Choose a sign-in method</string>
+    <string name="auth_variant_guest">Guest</string>
+    <string name="auth_variant_guest_attention">"Your account cannot be recovered
+if you replace, update, or
+remove your device"</string>
+    <string name="auth_variant_login">Username</string>
+    <string name="auth_variant_title">Account sign-in</string>
+    <string name="auth_variant_vk">VK</string>
     <string name="authentication_required">Authentication required</string>
-    <string name="authorization_via_login">{FFFFFF}Авторизация через {FFC23F}логин</string>
-    <string name="authorization_via_telegram">Авторизация через телеграм</string>
-    <string name="autoshop_acceleration">Разгон от 0 до 100</string>
-    <string name="autoshop_available">Доступно к покупке</string>
-    <string name="autoshop_max_speed">Макс. скорость</string>
-    <string name="autoshop_pricelabel">Стоимость транспортного средства:</string>
+    <string name="authorization_via_login">{FFFFFF}Sign in with {FFC23F}username</string>
+    <string name="authorization_via_telegram">Sign in with Telegram</string>
+    <string name="autoshop_acceleration">0–100 acceleration</string>
+    <string name="autoshop_available">Available to buy</string>
+    <string name="autoshop_max_speed">Top speed</string>
+    <string name="autoshop_pricelabel">Vehicle price:</string>
     <string name="ayp_custom_action_left">YouTube player Custom action left</string>
     <string name="ayp_custom_action_right">YouTube player custom action right</string>
     <string name="ayp_full_screen_button">Full screen button</string>
@@ -95,7 +94,7 @@
     <string name="ayp_null_time">0:00</string>
     <string name="ayp_open_video_in_youtube">Open video in YouTube</string>
     <string name="ayp_play_button">Play button</string>
-    <string name="back">назад</string>
+    <string name="back">Back</string>
     <string name="back_icon">back</string>
     <string name="background">background</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
@@ -104,7 +103,7 @@
     <string name="bottomsheet_action_expand_halfway">Expand halfway</string>
     <string name="bottomsheet_drag_handle_clicked">Drag handle double-tapped</string>
     <string name="bottomsheet_drag_handle_content_description">Drag handle</string>
-    <string name="builder_job_platerer_action"><font color="#4557B1">Зажмите,</font><font color="#555555"> чтобы заполнить</font></string>
+    <string name="builder_job_platerer_action"><font color="#4557B1">Hold</font><font color="#555555"> to fill</font></string>
     <string name="call_notification_answer_action">Answer</string>
     <string name="call_notification_answer_video_action">Video</string>
     <string name="call_notification_decline_action">Decline</string>
@@ -112,45 +111,45 @@
     <string name="call_notification_incoming_text">Incoming call</string>
     <string name="call_notification_ongoing_text">Ongoing call</string>
     <string name="call_notification_screening_text">Screening an incoming call</string>
-    <string name="character_back_button">НАЗАД</string>
-    <string name="character_choose_clothes">выберите одежду</string>
-    <string name="character_choose_sex">"выберите пол
-персонажа"</string>
-    <string name="character_chosen_sex">ВЫБРАН ПОЛ</string>
-    <string name="character_complete_button">ЗАВЕРШИТЬ</string>
-    <string name="character_continue_button">ПРОДОЛЖИТЬ</string>
+    <string name="character_back_button">BACK</string>
+    <string name="character_choose_clothes">choose clothes</string>
+    <string name="character_choose_sex">"choose your
+character's gender"</string>
+    <string name="character_chosen_sex">GENDER SELECTED</string>
+    <string name="character_complete_button">FINISH</string>
+    <string name="character_continue_button">CONTINUE</string>
     <string name="character_counter_content_description">Characters entered %1$d of %2$d</string>
     <string name="character_counter_overflowed_content_description">Character limit exceeded %1$d of %2$d</string>
     <string name="character_counter_pattern">%1$d/%2$d</string>
-    <string name="character_create_button">СОЗДАТЬ</string>
-    <string name="character_creating_character_text">Создание персонажа...</string>
-    <string name="character_creation_title">"Создание
-персонажа"</string>
-    <string name="character_error_nickname">Ник занят</string>
-    <string name="character_exit_button">ВЫЙТИ</string>
-    <string name="character_first_name">УКАЖИТЕ ИМЯ</string>
-    <string name="character_info2_text">"Используйте только
-латинские символы"</string>
-    <string name="character_info_text">"Добро пожаловать,
-создайте персонажа и
-подтвердите выбор"</string>
-    <string name="character_input_hint">Нажмите для ввода</string>
-    <string name="character_lobby_ban_text">Бан</string>
-    <string name="character_lobby_days_text">дней</string>
-    <string name="character_lobby_empty_slot_text">свободный слот</string>
-    <string name="character_lobby_title">ВЫБОР ПЕРСОНАЖА</string>
-    <string name="character_random_character">"сЛУЧАЙНЫЙ
-ПЕРСОНАЖ"</string>
-    <string name="character_second_name">УКАЖИТЕ фамилию</string>
-    <string name="choose_spawn_btn_active_text">ВЫБРАТЬ</string>
-    <string name="choose_spawn_btn_inactive_text">НЕДОСТУПНО</string>
-    <string name="choose_spawn_description">ВЫБЕРИТЕ МЕСТО</string>
-    <string name="choose_spawn_exit_point">Точка выхода</string>
-    <string name="choose_spawn_family">Семья</string>
-    <string name="choose_spawn_fraction">Организация</string>
-    <string name="choose_spawn_house">Дом</string>
-    <string name="choose_spawn_railway">Вокзал</string>
-    <string name="choose_spawn_title">ВЫБОР МЕСТА ПОЯВЛЕНИЯ</string>
+    <string name="character_create_button">CREATE</string>
+    <string name="character_creating_character_text">Creating character...</string>
+    <string name="character_creation_title">"Character
+creation"</string>
+    <string name="character_error_nickname">Username is taken</string>
+    <string name="character_exit_button">EXIT</string>
+    <string name="character_first_name">ENTER FIRST NAME</string>
+    <string name="character_info2_text">"Use Latin
+characters only"</string>
+    <string name="character_info_text">"Welcome!
+Create a character and
+confirm your choice"</string>
+    <string name="character_input_hint">Tap to enter</string>
+    <string name="character_lobby_ban_text">Ban</string>
+    <string name="character_lobby_days_text">days</string>
+    <string name="character_lobby_empty_slot_text">empty slot</string>
+    <string name="character_lobby_title">CHARACTER SELECTION</string>
+    <string name="character_random_character">"RANDOM
+CHARACTER"</string>
+    <string name="character_second_name">ENTER LAST NAME</string>
+    <string name="choose_spawn_btn_active_text">CHOOSE</string>
+    <string name="choose_spawn_btn_inactive_text">UNAVAILABLE</string>
+    <string name="choose_spawn_description">CHOOSE A LOCATION</string>
+    <string name="choose_spawn_exit_point">Exit point</string>
+    <string name="choose_spawn_family">Family</string>
+    <string name="choose_spawn_fraction">Organization</string>
+    <string name="choose_spawn_house">Home</string>
+    <string name="choose_spawn_railway">Train station</string>
+    <string name="choose_spawn_title">SPAWN LOCATION</string>
     <string name="clear_text_end_icon_content_description">Clear text</string>
     <string name="close">close</string>
     <string name="close_drawer">Close navigation menu</string>
@@ -185,17 +184,17 @@
     <string name="common_open_on_phone">Open on phone</string>
     <string name="common_signin_button_text">Sign in</string>
     <string name="common_signin_button_text_long">Sign in with Google</string>
-    <string name="create_ad">Создать объявление</string>
-    <string name="create_login">Придумайте логин</string>
+    <string name="create_ad">Create ad</string>
+    <string name="create_login">Choose a username</string>
     <string name="default_error_message">Invalid input</string>
     <string name="default_notification_channel_name">Now playing</string>
     <string name="default_popup_window_title">Pop-Up Window</string>
     <string name="define_roundedimageview" />
-    <string name="dialog_join_from_launcher_msg">Вам необходимо зайти в игру используя лаунчер</string>
-    <string name="dialog_join_from_launcher_ok">Принять</string>
-    <string name="downloadinfobottom">Внимание! <font color="#5E5E5E">Не закрывайте приложение во время установки. Если у Вас возникли какие-то проблемы, советуем обратиться в</font> Техническую поддержку!</string>
+    <string name="dialog_join_from_launcher_msg">You need to launch the game using the launcher</string>
+    <string name="dialog_join_from_launcher_ok">OK</string>
+    <string name="downloadinfobottom">Warning! <font color="#5E5E5E">Do not close the app while it is installing. If you have any problems, contact</font> Support!</string>
     <string name="dropdown_menu">Dropdown menu</string>
-    <string name="edited">"Отредактировал:
+    <string name="edited">"Edited by:
 %1$s"</string>
     <string name="empty">empty</string>
     <string name="error_a11y_label">Error: invalid</string>
@@ -256,42 +255,41 @@
     <string name="exposed_dropdown_menu_content_description">Show dropdown menu</string>
     <string name="fab_transformation_scrim_behavior">com.google.android.material.transformation.FabTransformationScrimBehavior</string>
     <string name="fab_transformation_sheet_behavior">com.google.android.material.transformation.FabTransformationSheetBehavior</string>
-    <string name="family_extension_max_staff_size_text"><font color="#ffffff">"МАКСИМАЛЬНОЕ
-КОЛИЧЕСТВО
-"</font><font color="#AE81FF">ЧЛЕНОВ СЕМЬИ</font></string>
+    <string name="family_extension_max_staff_size_text"><font color="#ffffff">"MAXIMUM
+NUMBER OF
+"</font><font color="#AE81FF">FAMILY MEMBERS</font></string>
     <string name="fcm_fallback_notification_channel_label">Miscellaneous</string>
-    <string name="format_minutes">%1$s мин</string>
+    <string name="format_minutes">%1$s min</string>
     <string name="hello">GTA San Andreas</string>
     <string name="hello_world">Hello world!</string>
     <string name="hide_bottom_view_on_scroll_behavior">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
-    <string name="home_account_info">Ваш аккаунт</string>
-    <string name="home_auth_type_notice_close">Напомнить позже</string>
-    <string name="home_auth_type_notice_google">аккаунт google</string>
-    <string name="home_auth_type_notice_text">"Уважаемый гость, напоминаем, что у Вас есть
-возможность привязать игровой аккаунт к учетной
-записи"</string>
-    <string name="home_auth_type_notice_vk">вконтакте</string>
-    <string name="home_auth_type_success_close">Скрыть</string>
-    <string name="home_auth_type_success_main">"Теперь Вы можете входить в аккаунт
-через Google"</string>
-    <string name="home_auth_type_success_title">Вы успешно привязали аккаунт!</string>
-    <string name="home_balance_title">Ваш баланс</string>
-    <string name="home_donate_button">+ пополнить</string>
-    <string name="home_last_news">Последняя новость</string>
-    <string name="home_news_button">новости</string>
-    <string name="home_online_text">Сейчас онлайн</string>
-    <string name="home_play_button">Играть</string>
-    <string name="home_settings_button">настройки</string>
-    <string name="home_video_title">Видеоролики</string>
+    <string name="home_account_info">Your account</string>
+    <string name="home_auth_type_notice_close">Remind me later</string>
+    <string name="home_auth_type_notice_google">Google account</string>
+    <string name="home_auth_type_notice_text">"Guest, you can link your game
+account to an existing account"</string>
+    <string name="home_auth_type_notice_vk">VK</string>
+    <string name="home_auth_type_success_close">Dismiss</string>
+    <string name="home_auth_type_success_main">"You can now sign in
+to your account with Google"</string>
+    <string name="home_auth_type_success_title">Account linked successfully!</string>
+    <string name="home_balance_title">Your balance</string>
+    <string name="home_donate_button">+ Add funds</string>
+    <string name="home_last_news">Latest news</string>
+    <string name="home_news_button">News</string>
+    <string name="home_online_text">Online now</string>
+    <string name="home_play_button">Play</string>
+    <string name="home_settings_button">Settings</string>
+    <string name="home_video_title">Videos</string>
     <string name="horn_icon">horn</string>
     <string name="hud_no_load">hud load</string>
     <string name="icon_content_description">Dialog Icon</string>
-    <string name="image_load">Изображение загружается</string>
+    <string name="image_load">Loading image</string>
     <string name="in_progress">In progress</string>
     <string name="indeterminate">Partially checked</string>
     <string name="item_view_role_description">Tab</string>
     <string name="kilobytes_per_second">%1$s KB/s</string>
-    <string name="launcher_main_go"><u>ПЕРЕЙТИ</u></string>
+    <string name="launcher_main_go"><u>OPEN</u></string>
     <string name="library_roundedimageview_author">Vince Mi</string>
     <string name="library_roundedimageview_authorWebsite">https://github.com/vinc3m1</string>
     <string name="library_roundedimageview_isOpenSource">true</string>
@@ -301,7 +299,7 @@
     <string name="library_roundedimageview_libraryWebsite">https://github.com/vinc3m1/RoundedImageView</string>
     <string name="library_roundedimageview_licenseId">apache_2_0</string>
     <string name="library_roundedimageview_repositoryLink">https://github.com/vinc3m1/RoundedImageView.git</string>
-    <string name="log_in">Войти</string>
+    <string name="log_in">Sign in</string>
     <string name="m3_exceed_max_badge_text_suffix">%1$s%2$s</string>
     <string name="m3_ref_typeface_brand_medium">sans-serif-medium</string>
     <string name="m3_ref_typeface_brand_regular">sans-serif</string>
@@ -466,7 +464,7 @@
     <string name="mtrl_timepicker_cancel">Cancel</string>
     <string name="mtrl_timepicker_confirm">OK</string>
     <string name="navigation_menu">Navigation menu</string>
-    <string name="no_created_ads_yet">Созданных объявлений еще нет</string>
+    <string name="no_created_ads_yet">No ads created yet</string>
     <string name="not_selected">Not selected</string>
     <string name="notification_download_complete">Download complete</string>
     <string name="notification_download_failed">Download unsuccessful</string>
@@ -477,51 +475,51 @@
     <string name="path_password_eye_mask_strike_through">M2,4.27 L19.73,22 L22.27,19.46 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
     <string name="path_password_eye_mask_visible">M2,4.27 L2,4.27 L4.54,1.73 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
     <string name="path_password_strike_through">M3.27,4.27 L19.74,20.74</string>
-    <string name="players_list_header_dialog">Список игроков</string>
+    <string name="players_list_header_dialog">Player list</string>
     <string name="players_list_header_first_column">ID</string>
-    <string name="players_list_header_fourth_column">Пинг</string>
-    <string name="players_list_header_second_column">Ник игрока</string>
-    <string name="players_list_header_third_column">Уровень</string>
-    <string name="players_list_search_hint">Поиск игрока</string>
-    <string name="pre_death_kill_Text">Вы были <font color="#fbc02d">ранены</font> игроком</string>
+    <string name="players_list_header_fourth_column">Ping</string>
+    <string name="players_list_header_second_column">Player name</string>
+    <string name="players_list_header_third_column">Level</string>
+    <string name="players_list_search_hint">Search players</string>
+    <string name="pre_death_kill_Text">You were <font color="#fbc02d">injured</font> by a player</string>
     <string name="premium">premium</string>
     <string name="profile_photo">profile photo</string>
     <string name="project_id">brevo-mobile</string>
     <string name="range_end">Range end</string>
     <string name="range_start">Range start</string>
-    <string name="recovery_pass"><u>Восстановить пароль</u></string>
-    <string name="registration">РЕГИСТРАЦИЯ</string>
-    <string name="registration_guest_attention">Данный логин уже занят!</string>
-    <string name="registration_via_google">{FFFFFF}РЕГИСТРАЦИЯ через {FFC23F}google</string>
-    <string name="registration_via_guest">{FFFFFF}РЕГИСТРАЦИЯ через {FFC23F}гостя</string>
-    <string name="registration_via_telegram">{FFFFFF}РЕГИСТРАЦИЯ через {FFC23F}телеграм</string>
-    <string name="registration_via_vk">{FFFFFF}РЕГИСТРАЦИЯ через {FFC23F}вконтакте</string>
-    <string name="ring">Позвонить</string>
-    <string name="rizzy_fatt_194_kdkd"><font color="#000000">- rizzy_fatt[112]:</font><font color="#000000"> kdkвыфвдфтдфдаывщтщыфтажщывтщотфвавтзщврщзхорхщывфвфывфывфывфывфвыфвфыdkd </font></string>
-    <string name="rizzy_fatt_194_kdkd_n">- rizzy_fatt[112]:<font color="#ffffff"> kdkвыфвдфтдфдаывщтщыфтажщыв тщотфвав тзщврщзхорхщыв фвфывф ывфывфывфв ыфвфыdkd </font></string>
+    <string name="recovery_pass"><u>Reset password</u></string>
+    <string name="registration">SIGN UP</string>
+    <string name="registration_guest_attention">This username is already taken!</string>
+    <string name="registration_via_google">{FFFFFF}SIGN UP with {FFC23F}Google</string>
+    <string name="registration_via_guest">{FFFFFF}SIGN UP as a {FFC23F}guest</string>
+    <string name="registration_via_telegram">{FFFFFF}SIGN UP with {FFC23F}Telegram</string>
+    <string name="registration_via_vk">{FFFFFF}SIGN UP with {FFC23F}VK</string>
+    <string name="ring">Call</string>
+    <string name="rizzy_fatt_194_kdkd"><font color="#000000">- rizzy_fatt[112]:</font><font color="#000000"> test placeholder text </font></string>
+    <string name="rizzy_fatt_194_kdkd_n">- rizzy_fatt[112]:<font color="#ffffff"> test placeholder text </font></string>
     <string name="search_menu_title">Search</string>
     <string name="searchbar_scrolling_view_behavior">com.google.android.material.search.SearchBar$ScrollingViewBehavior</string>
     <string name="searchview_clear_text_content_description">Clear text</string>
     <string name="searchview_navigation_content_description">Back</string>
     <string name="selected">Selected</string>
-    <string name="server_list_item_online_title">ОНЛАЙН НА СЕРВЕРЕ</string>
-    <string name="server_list_item_play_text">ИГРАТЬ</string>
-    <string name="server_list_title">"выберите
-сервер"</string>
+    <string name="server_list_item_online_title">PLAYERS ONLINE</string>
+    <string name="server_list_item_play_text">PLAY</string>
+    <string name="server_list_title">"choose a
+server"</string>
     <string name="side_sheet_accessibility_pane_title">Side Sheet</string>
     <string name="side_sheet_behavior">com.google.android.material.sidesheet.SideSheetBehavior</string>
-    <string name="start_activity_accept">ДА</string>
-    <string name="start_activity_decline">НЕТ</string>
-    <string name="start_activity_download">Загрузка приложения</string>
-    <string name="start_activity_install">установка обновлений</string>
-    <string name="start_activity_instructions">Получаем обучающие инструкции...</string>
-    <string name="start_activity_last_game_info">Получаем информацию об игре...</string>
-    <string name="start_activity_launcher_info">Получаем информацию о лаунчере...</string>
-    <string name="start_activity_news">Получаем информацию о новостях...</string>
-    <string name="start_activity_permissions">Разрешения</string>
-    <string name="start_activity_reconnect">Переподключение</string>
-    <string name="start_activity_requirements">"Для использования приложения вам
- потребуются определенные разрешения"</string>
+    <string name="start_activity_accept">YES</string>
+    <string name="start_activity_decline">NO</string>
+    <string name="start_activity_download">Downloading app</string>
+    <string name="start_activity_install">Installing updates</string>
+    <string name="start_activity_instructions">Loading tutorial...</string>
+    <string name="start_activity_last_game_info">Loading game information...</string>
+    <string name="start_activity_launcher_info">Loading launcher information...</string>
+    <string name="start_activity_news">Loading news...</string>
+    <string name="start_activity_permissions">Permissions</string>
+    <string name="start_activity_reconnect">Reconnecting</string>
+    <string name="start_activity_requirements">"The app needs certain
+permissions to continue"</string>
     <string name="state_completed">Download finished</string>
     <string name="state_connecting">Connecting to the download server</string>
     <string name="state_downloading">Downloading resources</string>
@@ -545,7 +543,7 @@
     <string name="switch_role">Switch</string>
     <string name="tab">Tab</string>
     <string name="template_percent">%1$d percent.</string>
-    <string name="text">Написать</string>
+    <string name="text">Write</string>
     <string name="text_button_cancel">Cancel</string>
     <string name="text_button_cancel_verify">Cancel Verification</string>
     <string name="text_button_pause">Pause Download</string>
@@ -561,15 +559,15 @@
     <string name="time_remaining_notification">%1$s left</string>
     <string name="tooltip_description">tooltip</string>
     <string name="tooltip_label">show tooltip</string>
-    <string name="vk_captcha_hint">Введите код с картинки</string>
-    <string name="vk_confirm">Подтверждение</string>
-    <string name="vk_message_login_error">Произошла ошибка авторизации</string>
-    <string name="vk_retry">Повторить</string>
+    <string name="vk_captcha_hint">Enter the code shown in the image</string>
+    <string name="vk_confirm">Confirm</string>
+    <string name="vk_message_login_error">Sign-in failed</string>
+    <string name="vk_retry">Try again</string>
     <string name="wallet_buy_button_place_holder">Buy with Google</string>
 
-    <string name="new_menu_pause_back_to_game">ВЕРНУТЬСЯ В ИГРУ</string>
-    <string name="new_menu_pause_map">Карта</string>
+    <string name="new_menu_pause_back_to_game">RETURN TO GAME</string>
+    <string name="new_menu_pause_map">Map</string>
     <string name="new_menu_pause_server">— %1s server</string>
-    <string name="new_menu_pause_title">пауза</string>
-    <string name="play">Начать игру</string>
+    <string name="new_menu_pause_title">pause</string>
+    <string name="play">Start game</string>
 </resources>

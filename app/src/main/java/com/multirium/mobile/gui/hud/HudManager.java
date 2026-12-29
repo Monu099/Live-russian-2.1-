@@ -90,6 +90,8 @@ public class HudManager {
         old.getRoot().setVisibility(View.INVISIBLE);
         old.oldPhoneButton.setEnabled(true);
         old.oldPhoneButton.setAlpha(1f);
+        old.oldMenuLabel.setText("MENU");
+        binding.taskSubtitle.setText("CURRENT TASK");
         old.oldPhoneButton.setOnClickListener(v -> Samp.getInstance().requestPhone());
         binding.phoneButton.setOnClickListener(v -> Samp.getInstance().requestPhone());
         binding.tabletBtn.setOnClickListener(v -> Samp.getInstance().requestPhone());
@@ -122,10 +124,10 @@ public class HudManager {
         });
         Samp.getInstance().getBackUILayout().addView(viewGroup, -1, -1);
         HudInit();
-        hud_passenger_btn = addVehicleAction(R.drawable.axiom_passenger_door,"Сесть пассажиром",.875f,.48f,.145f);
+        hud_passenger_btn = addVehicleAction(R.drawable.axiom_passenger_door,"Ride as passenger",.875f,.48f,.145f);
         hud_passenger_btn.setVisibility(View.GONE);
         hud_passenger_btn.setOnClickListener(v -> nativePassenger());
-        ImageView cameraMode = addVehicleAction(R.drawable.lr_game_hud_overlays_camera_butt,"Сменить вид камеры",.858f,.025f,.075f);
+        ImageView cameraMode = addVehicleAction(R.drawable.lr_game_hud_overlays_camera_butt,"Change camera view",.858f,.025f,.075f);
         cameraMode.setOnClickListener(v -> nativeCycleCamera());
 
         loadPlayerNameFromSettings();
@@ -643,7 +645,7 @@ public class HudManager {
             final boolean completed = earned >= target;
             if (completed) taskCompleted = true;
             if (taskDismissed && !completed) return;
-            binding.taskTitle.setText("Заработать первые\n1000 рублей");
+            binding.taskTitle.setText("Earn your first\n1,000 rubles");
             binding.taskState.setImageResource(completed ? R.drawable.lr_game_hud_overlays_current_task_success : R.drawable.lr_game_hud_overlays_current_task_pending);
             binding.taskTitle.setTextColor(completed ? Color.rgb(65, 205, 70) : Color.WHITE);
             binding.currentTask.setVisibility(View.VISIBLE);

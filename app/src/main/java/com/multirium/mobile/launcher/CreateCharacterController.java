@@ -285,7 +285,7 @@ public class CreateCharacterController {
     }
 
     private void applySkinToNative() {
-        if (skinLabel != null) skinLabel.setText("Скин: " + getSkin());
+        if (skinLabel != null) skinLabel.setText("Skin: " + getSkin());
         try { host.setLauncherSkin(getSkin()); } catch (Throwable ignored) {}
     }
 
@@ -314,11 +314,11 @@ public class CreateCharacterController {
         String first = (etName != null) ? safe(etName.getText().toString()) : "";
         String last  = (etSurname != null) ? safe(etSurname.getText().toString()) : "";
 
-        if (!nickPartOk(first)) { host.toast("Имя: только латиница, минимум 3 символа"); return; }
-        if (!nickPartOk(last))  { host.toast("Фамилия: только латиница, минимум 3 символа"); return; }
+        if (!nickPartOk(first)) { host.toast("First name: use Latin letters and numbers, at least 3 characters"); return; }
+        if (!nickPartOk(last))  { host.toast("Last name: use Latin letters and numbers, at least 3 characters"); return; }
 
         String nick = first + "_" + last;
-        if (nick.length() > 24) { host.toast("Имя и фамилия вместе: максимум 24 символа с подчёркиванием"); return; }
+        if (nick.length() > 24) { host.toast("First and last names combined must be 24 characters or fewer, including the underscore"); return; }
         int skin = getSkin();
         int sex = isMale ? 0 : 1;
 
@@ -327,7 +327,7 @@ public class CreateCharacterController {
             if (i == slot) continue;
             String other = safe(host.getSlotNick(i));
             if (!other.isEmpty() && nick.equalsIgnoreCase(other)) {
-                host.toast("Этот ник уже используется в другом слоте");
+                host.toast("This username is already used in another slot");
                 return;
             }
         }
@@ -337,7 +337,7 @@ public class CreateCharacterController {
         if (btnCreate != null) {
             btnCreate.setEnabled(false);
             btnCreate.setAlpha(0.55f);
-            btnCreate.setText("Создание...");
+            btnCreate.setText("Creating...");
         }
 
         updateSexButtons();
@@ -363,7 +363,7 @@ public class CreateCharacterController {
                     if (createBtnText != null) btnCreate.setText(createBtnText);
                     updateCreateButtonState();
                 }
-                host.toast(message != null && !message.isEmpty() ? message : "Не удалось создать персонажа");
+                host.toast(message != null && !message.isEmpty() ? message : "Could not create character");
             }
         });
     }
@@ -405,7 +405,7 @@ public class CreateCharacterController {
 
     private void generateUniqueNickSuggestion(int triesLeft) {
         if (triesLeft <= 0) {
-            host.toast("Не удалось подобрать свободный ник");
+            host.toast("Could not find an available username");
             return;
         }
 
@@ -430,7 +430,7 @@ public class CreateCharacterController {
         host.checkNickExists(nick, new NickCheckCb() {
             @Override public void onResult(boolean exists) {
                 if (exists) {
-                    host.toast("Ник занят, генерирую другой…");
+                    host.toast("Username is taken. Generating another…");
                     generateUniqueNickSuggestion(triesLeft - 1);
                 }
             }

@@ -24,18 +24,17 @@ public final class ServerBrandView extends View {
         brandFont = android.os.Build.VERSION.SDK_INT >= 28 ? Typeface.create(din, 900, true) : Typeface.create(din, Typeface.BOLD_ITALIC);
         Typeface visby = ResourcesCompat.getFont(context, R.font.visby_round_cf_extra_bold);
         clockFont = android.os.Build.VERSION.SDK_INT >= 28 ? Typeface.create(visby, 800, false) : visby;
-        setLogo(R.drawable.lr_game_hud_overlays_server_logo);
+        setLogo(R.drawable.brevo_brand);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
     public void setLogo(int resource) {
         Drawable d = ResourcesCompat.getDrawable(getResources(), resource, getContext().getTheme());
-        if (d != null) { logo = d.mutate(); logo.setTint(color); invalidate(); }
+        if (d != null) { logo = d.mutate(); invalidate(); }
     }
     public void setServer(String name, int color, String bonus) {
         this.name = name == null || name.trim().isEmpty() ? "BREVO" : name.trim().toUpperCase(Locale.ROOT);
         this.color = color;
         this.bonus = bonus == null ? "" : bonus.trim();
-        if (logo != null) logo.setTint(color);
         invalidate();
     }
     public void setTime(String time) { if (!this.time.equals(time)) { this.time = time; invalidate(); } }

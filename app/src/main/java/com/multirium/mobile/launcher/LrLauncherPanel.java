@@ -30,9 +30,18 @@ public final class LrLauncherPanel extends FrameLayout {
         home=a.getLayoutInflater().inflate(R.layout.lr40_launcher_main,this,false);
         slots=a.getLayoutInflater().inflate(R.layout.lr40_launcher_slots,this,false);
         account=a.getLayoutInflater().inflate(R.layout.lr41_launcher_account,this,false);
+        ((TextView)home.findViewById(R.id.lr40_play_label)).setText("PLAY");
+        ((TextView)home.findViewById(R.id.lr40_server_caption)).setText("SERVER");
+        ((TextView)home.findViewById(R.id.lr40_server_change)).setText("CHANGE");
+        ((TextView)slots.findViewById(R.id.lr40_slots_title)).setText("CHARACTER SELECTION");
+        ((TextView)account.findViewById(R.id.lr41_account_title)).setText("Account");
+        ((TextView)account.findViewById(R.id.lr41_account_heading)).setText("Account");
+        ((TextView)account.findViewById(R.id.lr41_account_caption)).setText("Selected character");
+        ((TextView)account.findViewById(R.id.lr41_delete_label)).setText("Delete account");
+        ((TextView)account.findViewById(R.id.lr41_logout_label)).setText("Log out");
         ((LrScaledLayout)home).setEdgeAnchored(true);
         ((LrScaledLayout)account).setEdgeAnchored(true);
-        media=new LrMediaBackground(a,R.drawable.lr40_lr_main_poster,R.raw.launcher_main_screen_video,R.raw.liverussia_music_launcher);
+        media=new LrMediaBackground(a,R.drawable.brevo_poster,R.raw.launcher_main_screen_video,R.raw.brevo_music_launcher);
         ((FrameLayout)home).addView(media,0,new LayoutParams(-1,-1));
         addView(home,new LayoutParams(-1,-1));addView(slots,new LayoutParams(-1,-1));addView(account,new LayoutParams(-1,-1));
         wire(home,new int[]{R.id.lr40_play_bg,R.id.lr40_play_circle,R.id.lr40_play_icon,R.id.lr40_play_label},this::showSlots);
@@ -63,23 +72,23 @@ public final class LrLauncherPanel extends FrameLayout {
     }
     private void confirmLogout(){
         if(host.empty(host.selected()))return;
-        new AlertDialog.Builder(getContext()).setTitle("Выйти из аккаунта?")
-            .setMessage("Выбранный локальный слот будет очищен. Персонаж на сервере сохранится.")
-            .setNegativeButton("Отмена",null).setPositiveButton("Выйти",(d,w)->{host.logout();showHome();}).show();
+        new AlertDialog.Builder(getContext()).setTitle("Log out?")
+            .setMessage("The selected local slot will be cleared. Your server character will be kept.")
+            .setNegativeButton("Cancel",null).setPositiveButton("Log out",(d,w)->{host.logout();showHome();}).show();
     }
     private void confirmDelete(){
         if(host.empty(host.selected()))return;
-        new AlertDialog.Builder(getContext()).setTitle("Удалить аккаунт")
-            .setMessage("Удаление серверного аккаунта пока не подключено. Можно только очистить локальный слот; персонаж на сервере сохранится.")
-            .setNegativeButton("Отмена",null).setPositiveButton("Очистить слот",(d,w)->{int slot=host.selected();showHome();host.clear(slot);}).show();
+        new AlertDialog.Builder(getContext()).setTitle("Delete account")
+            .setMessage("Server account deletion is not available yet. You can only clear the local slot; your server character will be kept.")
+            .setNegativeButton("Cancel",null).setPositiveButton("Clear slot",(d,w)->{int slot=host.selected();showHome();host.clear(slot);}).show();
     }
     public boolean back(){if(busy)return true;if(accountVisible){showHome();return true;}if(slotsVisible){showHome();return true;}return false;}
     public void refresh(){
         if(host==null)return;
-        ((TextView)home.findViewById(R.id.lr40_user_name)).setText(host.empty(host.selected())?"ПРОФИЛЬ":host.nick(host.selected()));
+        ((TextView)home.findViewById(R.id.lr40_user_name)).setText(host.empty(host.selected())?"PROFILE":host.nick(host.selected()));
         ((TextView)home.findViewById(R.id.lr40_server_name)).setText(host.serverName());
         boolean signedIn=!host.empty(host.selected());
-        ((TextView)account.findViewById(R.id.lr41_account_nick)).setText(signedIn?host.nick(host.selected()):"Нет выбранного персонажа");
+        ((TextView)account.findViewById(R.id.lr41_account_nick)).setText(signedIn?host.nick(host.selected()):"No character selected");
         for(int id:new int[]{R.id.lr41_account_logout,R.id.lr41_logout_icon,R.id.lr41_logout_label,R.id.lr41_account_delete,R.id.lr41_delete_icon,R.id.lr41_delete_label}){
             View v=account.findViewById(id);v.setEnabled(signedIn);v.setAlpha(signedIn?1f:.45f);
         }
@@ -88,9 +97,9 @@ public final class LrLauncherPanel extends FrameLayout {
             ((ImageView)slots.findViewById(CARDS[i])).setImageResource(selected?R.drawable.lr40_launcher_select_char_item_bg_active:R.drawable.lr40_launcher_select_char_item_bg_unactive);
             ((ImageView)slots.findViewById(NUM_BG[i])).setImageResource(selected?R.drawable.lr40_launcher_select_char_num_bg_active:R.drawable.lr40_launcher_select_char_num_bg_inactive);
             ((TextView)slots.findViewById(NUM[i])).setText(empty?"+":String.valueOf(slot));
-            ((TextView)slots.findViewById(NAME[i])).setText(empty?"Создать персонажа":host.nick(slot));
-            ((TextView)slots.findViewById(LEVEL[i])).setText(empty?"Свободный слот":"Слот "+slot);
+            ((TextView)slots.findViewById(NAME[i])).setText(empty?"Create character":host.nick(slot));
+            ((TextView)slots.findViewById(LEVEL[i])).setText(empty?"Empty slot":"Slot "+slot);
         }
-        TextView c=slots.findViewById(R.id.lr40_continue_char);c.setText(busy?"ЗАГРУЗКА…":"ПРОДОЛЖИТЬ");c.setAlpha(busy?.65f:1f);
+        TextView c=slots.findViewById(R.id.lr40_continue_char);c.setText(busy?"LOADING…":"CONTINUE");c.setAlpha(busy?.65f:1f);
     }
 }

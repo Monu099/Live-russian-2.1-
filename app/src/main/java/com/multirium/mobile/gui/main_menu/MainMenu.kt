@@ -33,7 +33,7 @@ class MainMenu : NativeGui<PauseMenuBinding>(
             val elapsed = (SystemClock.elapsedRealtime() - started) / 1000L
             val clock = if (elapsed >= 3600L) String.format(Locale.US, "%02d:%02d:%02d", elapsed / 3600, elapsed / 60 % 60, elapsed % 60)
                 else String.format(Locale.US, "%02d:%02d", elapsed / 60, elapsed % 60)
-            bind.pauseSessionTime.text = "На паузе: $clock"
+            bind.pauseSessionTime.text = "Paused: $clock"
             val ping = HudPerformance.debugSnapshot()[7]
             bind.pausePing.text = if (ping.isNaN() || ping < 0f) "— ms" else "${ping.toInt()}ms"
             val color = when { ping.isNaN() || ping < 0f -> 0xFFB4B4B4.toInt(); ping < 100f -> 0xFF42D84A.toInt(); ping < 200f -> 0xFFFFC54D.toInt(); else -> 0xFFFF5D56.toInt() }
@@ -51,8 +51,8 @@ class MainMenu : NativeGui<PauseMenuBinding>(
     private fun setupUI() {
         if (closed) return
         bind.pauseVersion.text = "${HudPerformance.buildType(activity).lowercase(Locale.ROOT)} ${HudPerformance.buildVersion(activity)} ${if (android.os.Process.is64Bit()) "ARMv8" else "ARMv7"}"
-        bind.pauseTemperature.contentDescription = "Температура батареи"
-        bind.pausePing.contentDescription = "Последний измеренный пинг"
+        bind.pauseTemperature.contentDescription = "Battery temperature"
+        bind.pausePing.contentDescription = "Last measured ping"
         bind.pauseSettings.setOnClickListener {
             bind.root.visibility = View.GONE
             val settings = SettingsMenu()
@@ -80,14 +80,14 @@ class MainMenu : NativeGui<PauseMenuBinding>(
         NvEventQueueActivity.getInstance()?.sendCommand(command.toByteArray(Charsets.UTF_8))
     }
     private fun showExitDialog() {
-        AlertDialog.Builder(activity).setTitle("Подтверждение выхода")
-            .setMessage("Вы уверены, что хотите выйти из игры?")
-            .setPositiveButton("Да") { _, _ ->
+        AlertDialog.Builder(activity).setTitle("Exit game?")
+            .setMessage("Are you sure you want to leave the game?")
+            .setPositiveButton("Yes") { _, _ ->
                 val game = activity as? Samp ?: return@setPositiveButton
                 destroy()
                 game.exitGame()
             }
-            .setNegativeButton("Нет") { dialog, _ -> dialog.dismiss() }.show()
+            .setNegativeButton("No") { dialog, _ -> dialog.dismiss() }.show()
     }
     fun setChildrenVisibility(viewGroup: ViewGroup, toggle: Boolean) { viewGroup.visibility = if (toggle) View.VISIBLE else View.GONE }
     override fun destroy() {

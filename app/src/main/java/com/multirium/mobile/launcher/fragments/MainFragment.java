@@ -250,7 +250,7 @@ public class MainFragment extends Fragment {
             }
             public void server(){openServerSelectionFragment();}
             public void social(String name){
-                toast("Ссылка Brevo Mobile не настроена");
+                toast("Brevo Mobile link is not configured");
             }
             public void click(View v){playClickSound();hapticTick(v);}
         });
@@ -352,7 +352,7 @@ public class MainFragment extends Fragment {
                 syncNickToClientAndIni(nick);
                 updateSlotsListUI();
                 applySelectedSlotToUIAndClient(false);
-                toast("Персонаж создан: " + nick);
+                toast("Character created: " + nick);
                 if (cb != null) cb.onSuccess(nick, skin);
             }
 
@@ -490,7 +490,7 @@ public class MainFragment extends Fragment {
         if (tvLoginBadge != null) tvLoginBadge.setOnClickListener(v -> {
             click.onClick(v);
             if (!isSlotEmpty(selectedSlot)) {
-                toast("Слот уже занят — смена ника отключена");
+                toast("This slot is occupied. Username changes are disabled.");
                 return;
             }
             prefillNickInputsFromSelectedSlot();
@@ -559,10 +559,10 @@ public class MainFragment extends Fragment {
             intent.setType("text/plain");
             intent.putExtra("android.intent.extra.STREAM", uriForFile);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            startActivity(Intent.createChooser(intent, "Отправить логи"));
+            startActivity(Intent.createChooser(intent, "Share logs"));
             return;
         }
-        Toast.makeText(requireContext(), "Файл samp_log.txt не найден", Toast.LENGTH_SHORT).show();
+        Toast.makeText(requireContext(), "samp_log.txt was not found", Toast.LENGTH_SHORT).show();
     }
 
     private void toast(String text) {
@@ -591,11 +591,11 @@ public class MainFragment extends Fragment {
         }
         if (!isAvailable) {
             getBinding().launcherMainCurrentServerProgress.setVisibility(View.GONE);
-            getBinding().launcherMainCurrentServerOnlineInfo.setText("СЕРВЕР ВЫКЛЮЧЕН");
+            getBinding().launcherMainCurrentServerOnlineInfo.setText("SERVER OFFLINE");
             getBinding().launcherMainCurrentServerOnlineInfo.setVisibility(View.VISIBLE);
         } else {
             getBinding().launcherMainCurrentServerProgress.setVisibility(View.VISIBLE);
-            getBinding().launcherMainCurrentServerOnlineInfo.setText("ОНЛАЙН СЕРВЕРА: " + onlinePlayers + " из " + maxPlayers);
+            getBinding().launcherMainCurrentServerOnlineInfo.setText("PLAYERS ONLINE: " + onlinePlayers + " of " + maxPlayers);
             getBinding().launcherMainCurrentServerOnlineInfo.setVisibility(View.VISIBLE);
         }
         getBinding().launcherMainCurrentServerName.setText(serverName);
@@ -751,18 +751,18 @@ public class MainFragment extends Fragment {
                     nickCard.setAlpha(1f);
                 }
 
-                toast("Слот очищен");
+                toast("Slot cleared");
             });
         } else {
             clearSlot(slot);
             applySelectedSlotToUIAndClient(false);
             updateSlotsListUI();
             hideNickOverlay();
-            toast("Слот очищен");
+            toast("Slot cleared");
         }
     }
 
-    private void openServerSelection() { toast("Заглушка: экран выбора сервера"); }
+    private void openServerSelection() { toast("Server selection screen is not available here."); }
 
     private String getDeviceIdSafe() {
         String androidId = "";
@@ -790,7 +790,7 @@ public class MainFragment extends Fragment {
 
     private void saveNickToSelectedSlot() {
         if (!isSlotEmpty(selectedSlot)) {
-            toast("Слот уже занят — смена ника отключена");
+            toast("This slot is occupied. Username changes are disabled.");
             hideNickOverlay();
             return;
         }
@@ -798,15 +798,15 @@ public class MainFragment extends Fragment {
         String first = etNickFirst != null ? etNickFirst.getText().toString().trim() : "";
         String last  = etNickLast  != null ? etNickLast.getText().toString().trim()  : "";
 
-        if (!nickPartOk(first)) { toast("Имя: латиница/цифры, минимум 3 символа"); return; }
-        if (!nickPartOk(last))  { toast("Фамилия: латиница/цифры, минимум 3 символа"); return; }
+        if (!nickPartOk(first)) { toast("First name: use Latin letters and numbers, at least 3 characters"); return; }
+        if (!nickPartOk(last))  { toast("Last name: use Latin letters and numbers, at least 3 characters"); return; }
 
         final String nick = first + "_" + last;
 
         for (int i = 1; i <= 3; i++) {
             if (i == selectedSlot) continue;
             if (nick.equalsIgnoreCase(getSlotNick(i))) {
-                toast("Этот ник уже используется в другом слоте");
+                toast("This username is already used in another slot");
                 return;
             }
         }
@@ -820,7 +820,7 @@ public class MainFragment extends Fragment {
         setBindChecking(selectedSlot, true);
         updateSlotsListUI();
         hideNickOverlay();
-        toast("Ник сохранён");
+        toast("Username saved");
     }
 
     private void animIn(View v, long delay) {
@@ -884,7 +884,7 @@ public class MainFragment extends Fragment {
         final String nick = getSlotNick(slot);
 
         if (!isRealNick(nick)) {
-            toast("Слот №" + slot + " уже пуст");
+            toast("Slot " + slot + " is already empty");
             return;
         }
 
@@ -933,7 +933,7 @@ public class MainFragment extends Fragment {
         }
 
         updateSlotsListUI();
-        toast("Слот №" + slot + " очищен");
+        toast("Slot " + slot + " cleared");
     }
 
     private void syncNickToClientAndIniAllowDefault(String nick) {
@@ -968,7 +968,7 @@ public class MainFragment extends Fragment {
             if (createCharacterController != null) {
                 createCharacterController.show(selectedSlot);
             } else {
-                toast("Слот пустой — создайте персонажа");
+                toast("This slot is empty. Create a character.");
                 prefillNickInputsFromSelectedSlot();
                 showNickOverlay();
             }
@@ -1224,13 +1224,13 @@ public class MainFragment extends Fragment {
 
         if (deleteOverlay == null) {
             showConfirmDialog(
-                    "Подтверждение",
-                    "Очистить слот №" + slot + "?\n" +
-                            "Ник: " + nick + "\n\n" +
-                            "Слот будет очищен в лаунчере.\n" +
-                            "Персонаж на сервере не удаляется.",
-                    "Удалить",
-                    "Отмена",
+                    "Confirm",
+                    "Clear slot " + slot + "?\n" +
+                            "Username: " + nick + "\n\n" +
+                            "The slot will be cleared in the launcher.\n" +
+                            "Your server character will not be deleted.",
+                    "Clear",
+                    "Cancel",
                     () -> clearSlot(slot),
                     null
             );
@@ -1239,12 +1239,12 @@ public class MainFragment extends Fragment {
 
         pendingDeleteSlot = slot;
 
-        if (deleteTitle != null) deleteTitle.setText("Очистить слот №" + slot + "?");
+        if (deleteTitle != null) deleteTitle.setText("Clear slot " + slot + "?");
         if (deleteDesc != null) {
             deleteDesc.setText(
-                    "Ник: " + nick + "\n\n" +
-                            "Слот в лаунчере будет очищен.\n" +
-                            "Персонаж на сервере не удаляется."
+                    "Username: " + nick + "\n\n" +
+                            "The slot will be cleared in the launcher.\n" +
+                            "Your server character will not be deleted."
             );
         }
 
@@ -1338,7 +1338,7 @@ public class MainFragment extends Fragment {
 
     private String getSlotNickLabel(int slot, String nickRaw) {
         String nick = TextUtils.isEmpty(nickRaw) ? DEFAULT_NICK : nickRaw;
-        return isRealNick(nick) ? nick : "Свободно";
+        return isRealNick(nick) ? nick : "Available";
     }
 
     @SuppressLint("SetTextI18n")

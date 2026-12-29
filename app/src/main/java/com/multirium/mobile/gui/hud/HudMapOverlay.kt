@@ -133,7 +133,7 @@ class HudMapOverlay(ctx:Context):View(ctx){
         val size=(height*.032f).coerceAtLeast(12f)
         d.alpha=(alpha*255).roundToInt();drawMapDrawable(c,d,x,y-size*.25f,size)
         targetPaint.textSize=height*.027f;targetPaint.style=Paint.Style.STROKE;targetPaint.strokeWidth=max(2f,height*.0035f);targetPaint.strokeJoin=Paint.Join.ROUND;targetPaint.color=0xff12171c.toInt();targetPaint.alpha=(alpha*235).roundToInt()
-        val text="${v[2].roundToInt()} м";val baseline=y+size*1.45f+targetPaint.textSize*.5f
+        val text="${v[2].roundToInt()} m";val baseline=y+size*1.45f+targetPaint.textSize*.5f
         c.drawText(text,x,baseline,targetPaint);targetPaint.style=Paint.Style.FILL;targetPaint.color=Color.WHITE;targetPaint.alpha=(alpha*255).roundToInt();c.drawText(text,x,baseline,targetPaint)
     }
     init{HudLegendStore.initialize(ctx);isClickable=false;isFocusable=false;importantForAccessibility=IMPORTANT_FOR_ACCESSIBILITY_NO}
@@ -152,7 +152,7 @@ class HudMapOverlay(ctx:Context):View(ctx){
         fun px(x:Float,y:Float)=cx+radius*(s[2]+(x-s[0])*s[4]+(y-s[1])*s[6])
         fun py(x:Float,y:Float)=cy-radius*(s[3]+(x-s[0])*s[5]+(y-s[1])*s[7])
         val ox=px(s[0],s[1]);val oy=py(s[0],s[1])
-        clip.reset();clip.addCircle(cx,cy,radius,Path.Direction.CW);c.save();c.clipPath(clip)
+        clip.reset();clip.addRect(cx-radius,cy-radius,cx+radius,cy+radius,Path.Direction.CW);c.save();c.clipPath(clip)
         val size=(radius*.10f).coerceIn(5f,15f);occupied.clear()
         for(p in HudLegendStore.points){
             if(p.cat in HudLegendStore.disabled)continue

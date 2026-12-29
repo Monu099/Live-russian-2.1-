@@ -92,7 +92,7 @@ class MenuMap : NativeGui<MenuMapLayoutBinding>(Reflection.getOrCreateKotlinClas
     private var catalogDone = false
     private var catalogPending = false
     private var catalogFailures = 0
-    private var catalogMessage = "Загрузка легенды…"
+    private var catalogMessage = "Loading map legend…"
     private var routeMessageUntil = 0L
     private val refreshTask = object : Runnable {
         override fun run() {
@@ -165,7 +165,7 @@ class MenuMap : NativeGui<MenuMapLayoutBinding>(Reflection.getOrCreateKotlinClas
         if(w<=0||h<=0)return
         u=h/448f
         fun p(width:Int,height:Int,gravity:Int,x:Int,y:Int)=FrameLayout.LayoutParams((width*u).toInt(),(height*u).toInt(),gravity).apply{if(gravity and Gravity.RIGHT==Gravity.RIGHT)rightMargin=(x*u).toInt() else leftMargin=(x*u).toInt();if(gravity and Gravity.BOTTOM==Gravity.BOTTOM)bottomMargin=(y*u).toInt() else topMargin=(y*u).toInt()}
-        header.layoutParams=p(167,43,Gravity.TOP or Gravity.LEFT,35,10);label(header,if(expanded)"⌃  Легенда" else "⌄  Легенда",22f);header.typeface=visby;header.background=null
+        header.layoutParams=p(167,43,Gravity.TOP or Gravity.LEFT,35,10);label(header,if(expanded)"⌃  Legend" else "⌄  Legend",22f);header.typeface=visby;header.background=null
         close.layoutParams=p(42,42,Gravity.TOP or Gravity.RIGHT,25,10);label(close,"×",32f);close.background=null
         scroll.layoutParams=p(310,365,Gravity.TOP or Gravity.LEFT,35,55);scroll.background=null;scroll.setPadding((8*u).toInt(),0,0,0);scroll.isVerticalScrollBarEnabled=true
         info.layoutParams=p(270,126,Gravity.BOTTOM or Gravity.RIGHT,25,20);info.background=null;info.setPadding(0,0,0,0)
@@ -174,14 +174,14 @@ class MenuMap : NativeGui<MenuMapLayoutBinding>(Reflection.getOrCreateKotlinClas
         targetText.layoutParams=LinearLayout.LayoutParams(0,-1,1f)
         title.layoutParams=LinearLayout.LayoutParams(-1,-2);title.maxLines=2;title.ellipsize=android.text.TextUtils.TruncateAt.END;label(title,"",17f);title.typeface=visby;title.gravity=Gravity.START or Gravity.CENTER_VERTICAL
         distance.layoutParams=LinearLayout.LayoutParams(-1,-2).apply{topMargin=(4*u).toInt()};label(distance,"",17f,yellow);distance.gravity=Gravity.START or Gravity.CENTER_VERTICAL
-        action.layoutParams=LinearLayout.LayoutParams(-1,(46*u).toInt()).apply{topMargin=(9*u).toInt()};label(action,"Отслеживать",18f);action.typeface=visby;action.background=bg(0xff155975.toInt(),6f)
-        nearest.layoutParams=p(133,32,Gravity.TOP or Gravity.RIGHT,80,15);label(nearest,"Ближайший",15f);nearest.background=bg(0x8810161b.toInt(),5f)
+        action.layoutParams=LinearLayout.LayoutParams(-1,(46*u).toInt()).apply{topMargin=(9*u).toInt()};label(action,"Track",18f);action.typeface=visby;action.background=bg(0xff155975.toInt(),6f)
+        nearest.layoutParams=p(133,32,Gravity.TOP or Gravity.RIGHT,80,15);label(nearest,"Nearest",15f);nearest.background=bg(0x8810161b.toInt(),5f)
         lastActionState=-1;refreshRows(); updateInfo()
     }
     private fun toggleLegend(){
         expanded=!expanded
         nearest.visibility=if(expanded)View.VISIBLE else View.GONE
-        header.text=if(expanded)"⌃  Легенда" else "⌄  Легенда"
+        header.text=if(expanded)"⌃  Legend" else "⌄  Legend"
         scroll.animate().cancel()
         if(expanded){scroll.visibility=View.VISIBLE;scroll.alpha=0f;scroll.translationX=-12*u;scroll.animate().alpha(1f).translationX(0f).setDuration(180).start()}
         else scroll.animate().alpha(0f).translationX(-12*u).setDuration(150).withEndAction{if(!expanded)scroll.visibility=View.GONE}.start()
@@ -209,7 +209,7 @@ class MenuMap : NativeGui<MenuMapLayoutBinding>(Reflection.getOrCreateKotlinClas
         val id=when{p.id>=26000->p.id-20000;p.id>=16000->p.id-10000;else->p.id}
         return when(id){in 6000..6999->2;8000->3;else->1}
     }
-    private fun estateTitle(type:Int)=when(type){1->"Дома";2->"Квартиры · подъезды";3->"Апартаменты · Москва-Сити";else->""}
+    private fun estateTitle(type:Int)=when(type){1->"Houses";2->"Apartments · entrances";3->"Moscow City apartments";else->""}
     private fun pointIcon(p:Point):Int=when(estateType(p)){1->iconId(estateIcons.getString("house"));2->iconId(estateIcons.getString("apartment"));3->iconId(estateIcons.getString("tower"));else->categories[p.cat].icon}
     private fun markerDrawable(icon:Int,tint:Int):Drawable?=ctx.getDrawable(icon)?.mutate()?.apply{if(tint!=0&&!estateAssetIds.contains(icon))setTint(tint)}
     private val estateAssetIds by lazy { listOf("house","apartment","tower").flatMap{kind->listOf("sale","other","own").map{state->iconId("map_icon_v99_${kind}_$state")}}.toSet() }
@@ -219,7 +219,7 @@ class MenuMap : NativeGui<MenuMapLayoutBinding>(Reflection.getOrCreateKotlinClas
         val anchor=legendRows.getOrNull(first)?.key
         val offset=scroll.getChildAt(0)?.top?:0
         legendRows.clear()
-        legendRows.add(LegendRow(-1,0,0,"Все объекты"))
+        legendRows.add(LegendRow(-1,0,0,"All locations"))
         for(i in categoryOrder){
             val points=grouped[i].orEmpty(); if(points.isEmpty())continue
             val open=i==expandedCategory
@@ -283,7 +283,7 @@ class MenuMap : NativeGui<MenuMapLayoutBinding>(Reflection.getOrCreateKotlinClas
     }
     private fun showRouteMessage(message:String){
         routeMessageUntil=SystemClock.uptimeMillis()+5000L
-        if(message!="GPS активирован"&&message!="Маршрут удалён")Toast.makeText(ctx,message,Toast.LENGTH_SHORT).show()
+        if(message!="GPS activated"&&message!="Route removed")Toast.makeText(ctx,message,Toast.LENGTH_SHORT).show()
     }
     private fun send(op:Int,q:Int,p:Point?=null):Boolean{
         val j=JSONObject().put("op",op).put("q",q)
@@ -296,14 +296,14 @@ class MenuMap : NativeGui<MenuMapLayoutBinding>(Reflection.getOrCreateKotlinClas
     private fun requestCatalogue(){
         if(closed||catalogPending)return
         HudLegendStore.noteMapRequest();catalogue=next();catalogPending=true;catalogStarted=false;staging.clear()
-        if(!catalogDone&&catalogFailures==0)showCatalogueMessage("${items.size} статических · синхронизация…")
+        if(!catalogDone&&catalogFailures==0)showCatalogueMessage("${items.size} static locations · syncing…")
         val q=catalogue
-        if(!send(1,q)){catalogueFailed("Нет подключения к игре");return}
-        overlay.postDelayed({if(!closed&&catalogue==q&&catalogPending){catalogueFailed(if(catalogStarted)"Каталог получен не полностью" else "Сервер не ответил · повторить")}},6500)
+        if(!send(1,q)){catalogueFailed("Not connected to the game");return}
+        overlay.postDelayed({if(!closed&&catalogue==q&&catalogPending){catalogueFailed(if(catalogStarted)"Map data is incomplete" else "Server did not respond · retry")}},6500)
     }
     private fun catalogueFailed(message:String){
         catalogPending=false;catalogStarted=false;staging.clear();catalogFailures++
-        showCatalogueMessage(if(catalogDone)"${items.size} объектов · повторить" else "${items.size} статических · $message")
+        showCatalogueMessage(if(catalogDone)"${items.size} locations · retry" else "${items.size} static locations · $message")
         Log.w("MAP75","catalogue q=$catalogue: $message")
     }
     private fun receive(j:JSONObject){
@@ -312,7 +312,7 @@ class MenuMap : NativeGui<MenuMapLayoutBinding>(Reflection.getOrCreateKotlinClas
             0 -> if(q==catalogue&&catalogPending){staging.clear();catalogStarted=true}
             1 -> if(q==catalogue&&catalogPending&&catalogStarted){ for(line in j.optString("rows").lineSequence()){val a=line.split('\t',limit=6);if(a.size!=6)continue;val id=a[0].toIntOrNull()?:continue;val cat=a[1].toIntOrNull()?:continue;val x=(a[2].toIntOrNull()?:continue)/10f;val y=(a[3].toIntOrNull()?:continue)/10f;val z=(a[4].toIntOrNull()?:continue)/10f;if(id>0&&cat in 1 until categories.size&&abs(x)<=3000&&abs(y)<=3000&&abs(z)<=10000&&staging.size<4096)staging[id]=Point(id,cat,x,y,z,a[5].take(96))} }
             2 -> if(q==catalogue&&catalogPending&&catalogStarted){
-                if(j.optInt("ok",1)!=1||j.optInt("count",staging.size)!=staging.size){catalogueFailed("Неполный каталог · повторить");return}
+                if(j.optInt("ok",1)!=1||j.optInt("count",staging.size)!=staging.size){catalogueFailed("Incomplete map data · retry");return}
                 val changed=items!=staging
                 val old=chosen
                 if(changed||!catalogDone){
@@ -328,47 +328,47 @@ class MenuMap : NativeGui<MenuMapLayoutBinding>(Reflection.getOrCreateKotlinClas
                     refreshRows();updateInfo();map.invalidate()
                 }
                 catalogDone=true;catalogPending=false;catalogStarted=false;staging.clear();catalogFailures=0
-                showCatalogueMessage("${items.size} объектов")
+                showCatalogueMessage("${items.size} locations")
                 Log.d("MAP75","catalogue q=$q rows=${items.size}")
             }
-            4 -> if(q==teleportWaiting){teleportWaiting=0;if(j.optInt("ok")!=1)showRouteMessage("Перемещение недоступно") }
+            4 -> if(q==teleportWaiting){teleportWaiting=0;if(j.optInt("ok")!=1)showRouteMessage("Teleport is unavailable") }
             3 -> if(q==waiting){
                 waiting=0
                 if(j.optInt("ok")==1){
                     clearLegacyWaypoint()
                     if(waitingStop){accepted=null;wasTracked=false;if(chosen?.id==-1)chosen=null}
                     else{accepted=chosen;acceptedUntil=SystemClock.uptimeMillis()+4000;wasTracked=true}
-                    showRouteMessage(if(waitingStop)"Маршрут удалён" else "GPS активирован")
+                    showRouteMessage(if(waitingStop)"Route removed" else "GPS activated")
                 }else showRouteMessage(when(j.optInt("reason")){
-                    1->"Слишком частый запрос GPS"
-                    2->"Выйдите из интерьера для GPS"
-                    3->"GPS недоступен во время задания или лечения"
-                    4->"Некорректная точка назначения"
-                    else->"Сервер отклонил запрос GPS"
+                    1->"GPS request sent too soon"
+                    2->"Exit the interior to use GPS"
+                    3->"GPS is unavailable during a mission or treatment"
+                    4->"Invalid destination"
+                    else->"The server rejected the GPS request"
                 })
                 updateInfo()
             }
         }
     }
     private fun isTracked():Boolean {val p=chosen?:return false;if(accepted?.let{it.id==p.id&&it.x==p.x&&it.y==p.y}==true&&SystemClock.uptimeMillis()<acceptedUntil)return true;return valid()&&snap[6]>0f&&hypot(p.x-snap[7],p.y-snap[8])<2f}
-    private fun select(p:Point?,offerTeleport:Boolean=false){if(waiting!=0||waitGround!=0)return;chosen=p;wasTracked=isTracked();teleportGround=0;if(p?.id==-1){groundSerial=next();mapGround(groundSerial,p.x,p.y);if(offerTeleport){teleportGround=groundSerial;val q=groundSerial;overlay.postDelayed({if(!closed&&teleportGround==q){teleportGround=0;showRouteMessage("Высота точки недоступна")}},3500)}};legendAdapter.notifyDataSetChanged();updateInfo();map.invalidate()}
+    private fun select(p:Point?,offerTeleport:Boolean=false){if(waiting!=0||waitGround!=0)return;chosen=p;wasTracked=isTracked();teleportGround=0;if(p?.id==-1){groundSerial=next();mapGround(groundSerial,p.x,p.y);if(offerTeleport){teleportGround=groundSerial;val q=groundSerial;overlay.postDelayed({if(!closed&&teleportGround==q){teleportGround=0;showRouteMessage("Location height unavailable")}},3500)}};legendAdapter.notifyDataSetChanged();updateInfo();map.invalidate()}
     private fun requestTeleport(p:Point){
         val now=SystemClock.uptimeMillis();if(teleportWaiting!=0||now-lastTeleportAt<1200)return
         lastTeleportAt=now;val q=next();teleportWaiting=q
         if(!send(4,q,p)){teleportWaiting=0;return}
-        overlay.postDelayed({if(!closed&&teleportWaiting==q){teleportWaiting=0;showRouteMessage("Нет ответа на запрос перемещения")}},6500)
+        overlay.postDelayed({if(!closed&&teleportWaiting==q){teleportWaiting=0;showRouteMessage("No response to teleport request")}},6500)
     }
-    private fun updateInfo(){val p=chosen;info.visibility=if(p==null)View.GONE else View.VISIBLE;if(p==null)return;title.text=p.name;val icon=if(p.id<0)R.drawable.map_icon_v105_pin else estateStateIcon(p);if(targetIconKey!=icon){targetIconKey=icon;targetIcon.setImageDrawable(markerDrawable(icon,if(p.id<0)0 else categories[p.cat].tint))};distance.text=if(valid()&&snap[5]>0f)"${hypot(p.x-snap[3],p.y-snap[4]).roundToInt()} м" else "— м";val tracked=isTracked();action.text=when{waiting!=0||waitGround!=0->"Подождите…";tracked->"Перестать отслеживать";else->"Отслеживать"};val actionState=if(waiting!=0||waitGround!=0)2 else if(tracked)1 else 0;if(lastActionState!=actionState){lastActionState=actionState;action.setTextColor(if(tracked)0xff152027.toInt() else Color.WHITE);action.background=bg(if(tracked)0xfff0f3f5.toInt() else if(actionState==2)0xff34434b.toInt() else 0xff155975.toInt(),6f);action.isEnabled=actionState!=2}}
+    private fun updateInfo(){val p=chosen;info.visibility=if(p==null)View.GONE else View.VISIBLE;if(p==null)return;title.text=p.name;val icon=if(p.id<0)R.drawable.map_icon_v105_pin else estateStateIcon(p);if(targetIconKey!=icon){targetIconKey=icon;targetIcon.setImageDrawable(markerDrawable(icon,if(p.id<0)0 else categories[p.cat].tint))};distance.text=if(valid()&&snap[5]>0f)"${hypot(p.x-snap[3],p.y-snap[4]).roundToInt()} m" else "— m";val tracked=isTracked();action.text=when{waiting!=0||waitGround!=0->"Please wait…";tracked->"Stop tracking";else->"Track"};val actionState=if(waiting!=0||waitGround!=0)2 else if(tracked)1 else 0;if(lastActionState!=actionState){lastActionState=actionState;action.setTextColor(if(tracked)0xff152027.toInt() else Color.WHITE);action.background=bg(if(tracked)0xfff0f3f5.toInt() else if(actionState==2)0xff34434b.toInt() else 0xff155975.toInt(),6f);action.isEnabled=actionState!=2}}
     private fun issue(stop:Boolean,p:Point?){
         waiting=next();waitingStop=stop
         val q=waiting
-        if(!send(if(stop)3 else 2,waiting,p)){waiting=0;showRouteMessage("Нет подключения к игре");updateInfo();return}
-        overlay.postDelayed({if(!closed&&waiting==q){waiting=0;showRouteMessage("GPS: сервер не ответил");updateInfo()}},6500)
+        if(!send(if(stop)3 else 2,waiting,p)){waiting=0;showRouteMessage("Not connected to the game");updateInfo();return}
+        overlay.postDelayed({if(!closed&&waiting==q){waiting=0;showRouteMessage("GPS: server did not respond");updateInfo()}},6500)
         updateInfo()
     }
-    private fun track(){val p=chosen?:return;if(waiting!=0||waitGround!=0)return;if(isTracked()){issue(true,null);return};if(p.id!=-1){issue(false,p);return};if(valid()&&snap[9].toInt()==groundSerial){issue(false,p.copy(z=snap[10]));return};waitGround=groundSerial;val q=waitGround;overlay.postDelayed({if(!closed&&waitGround==q){waitGround=0;showRouteMessage("Высота точки недоступна · повторите выбор");updateInfo()}},3000);updateInfo()}
+    private fun track(){val p=chosen?:return;if(waiting!=0||waitGround!=0)return;if(isTracked()){issue(true,null);return};if(p.id!=-1){issue(false,p);return};if(valid()&&snap[9].toInt()==groundSerial){issue(false,p.copy(z=snap[10]));return};waitGround=groundSerial;val q=waitGround;overlay.postDelayed({if(!closed&&waitGround==q){waitGround=0;showRouteMessage("Location height unavailable · select again");updateInfo()}},3000);updateInfo()}
     private fun readFrame(){snap=mapSnapshot();if(!valid())return;val active=snap[6]>0f;if(teleportGround!=0&&snap[9].toInt()==teleportGround){teleportGround=0;chosen?.takeIf{it.id==-1}?.let{requestTeleport(it.copy(z=snap[10]))}};if(waitGround!=0&&snap[9].toInt()==waitGround){waitGround=0;chosen?.let{issue(false,it.copy(z=snap[10]))}}
-        if(active&&chosen==null&&!activeBefore){chosen=items.values.minByOrNull{hypot(it.x-snap[7],it.y-snap[8])}?.takeIf{hypot(it.x-snap[7],it.y-snap[8])<2f}?:Point(-1,0,snap[7],snap[8],0f,"Активная метка");wasTracked=true}
+        if(active&&chosen==null&&!activeBefore){chosen=items.values.minByOrNull{hypot(it.x-snap[7],it.y-snap[8])}?.takeIf{hypot(it.x-snap[7],it.y-snap[8])<2f}?:Point(-1,0,snap[7],snap[8],0f,"Active marker");wasTracked=true}
         if(!active&&activeBefore&&wasTracked&&waiting==0){if(chosen?.id==-1)chosen=null;wasTracked=false;accepted=null}
         activeBefore=active;if(isTracked())wasTracked=true;if(frame++%6==0)updateInfo()
 
@@ -417,7 +417,7 @@ class MenuMap : NativeGui<MenuMapLayoutBinding>(Reflection.getOrCreateKotlinClas
             if(snap[6]>0f&&chosen?.let{hypot(it.x-snap[7],it.y-snap[8])<2f&& (it.id==-1||it.cat !in disabled)}!=true)pin(c,sx(snap[7]),sy(snap[8]),sz)
             if(snap[5]>0f&&snap.size>=13&&nativeCustomPointer())drawPlayerArrow(c,paint,sx(snap[3]),sy(snap[4]),snap[11],-snap[12],max(8f,height*.022f))
         }else drawnPoints.clear();postInvalidateOnAnimation()}
-        private fun tap(x:Float,y:Float){if(!valid()||waiting!=0||waitGround!=0)return;val hit=drawnPoints.minWithOrNull(compareBy<Point>{hypot(sx(it.x)-x,sy(it.y)-y)}.thenByDescending{it.cat==15})?.takeIf{hypot(sx(it.x)-x,sy(it.y)-y)<max(16f,height*.028f)};if(hit!=null){select(hit);return};val wx=(x/height-snap[0])/snap[2];val wy=(snap[1]-y/height)/snap[2];if(abs(wx)<=3000&&abs(wy)<=3000)select(Point(-1,0,wx,wy,0f,"Своя метка"),true)}
+        private fun tap(x:Float,y:Float){if(!valid()||waiting!=0||waitGround!=0)return;val hit=drawnPoints.minWithOrNull(compareBy<Point>{hypot(sx(it.x)-x,sy(it.y)-y)}.thenByDescending{it.cat==15})?.takeIf{hypot(sx(it.x)-x,sy(it.y)-y)<max(16f,height*.028f)};if(hit!=null){select(hit);return};val wx=(x/height-snap[0])/snap[2];val wy=(snap[1]-y/height)/snap[2];if(abs(wx)<=3000&&abs(wy)<=3000)select(Point(-1,0,wx,wy,0f,"My marker"),true)}
         override fun onTouchEvent(e:MotionEvent):Boolean{
             if(height<=0)return true
             when(e.actionMasked){

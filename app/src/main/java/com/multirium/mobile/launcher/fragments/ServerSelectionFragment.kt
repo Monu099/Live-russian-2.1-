@@ -60,9 +60,9 @@ class ServerSelectionFragment : Fragment() {
         serversAdapter?.submitServers(values, ServerSelectionStore.selectedId(context))
         b.lr42ServersEmpty.visibility = if (values.isEmpty()) View.VISIBLE else View.GONE
         b.lr42ServersEmpty.text = when {
-            (activity as? MainActivity)?.serversLoading == true -> "Загрузка списка серверов…"
-            (activity as? MainActivity)?.serversLoadFailed == true -> "Не удалось загрузить список серверов"
-            else -> "Нет доступных серверов"
+            (activity as? MainActivity)?.serversLoading == true -> "Loading servers…"
+            (activity as? MainActivity)?.serversLoadFailed == true -> "Could not load servers"
+            else -> "No servers available"
         }
     }
 

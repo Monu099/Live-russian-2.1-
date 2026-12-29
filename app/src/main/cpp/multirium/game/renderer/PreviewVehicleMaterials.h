@@ -2,7 +2,7 @@
 #include <cstdint>
 #include <vector>
 #include <cstddef>
-// LIVE RUSSIA DFF paint and tint selectors, not visible factory paint.
+// Client DFF paint and tint selectors, not visible factory paint.
 namespace PreviewVehicleMaterials {
 struct Color { uint8_t r,g,b,a; };
 inline bool Resolve(Color& c, bool lampTexture) {

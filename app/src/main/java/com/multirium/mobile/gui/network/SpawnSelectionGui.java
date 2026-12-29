@@ -33,7 +33,7 @@ final class SpawnSelectionGui implements ServerGuiManager.Screen {
     private ImageView apply;
     private TextView applyLabel;
     private final String[] keys = {"organization", "station", "last_position", "garage", "house"};
-    private final String[] names = {"Организация", "Вокзал", "Место выхода", "Гараж", "Дом"};
+    private final String[] names = {"Organization", "Train station", "Exit point", "Garage", "Home"};
     private final int[] normal = {R.drawable.lr46_organization, R.drawable.lr46_station, R.drawable.lr46_exit_point, R.drawable.lr46_garage, R.drawable.lr46_house};
     private final int[] active = {R.drawable.lr46_organization_active, R.drawable.lr46_station_active, R.drawable.lr46_exit_point_active, R.drawable.lr46_garage_active, R.drawable.lr46_house_active};
     private final Runnable unlock = () -> { submitting = false; if (overlay != null) refresh(); };
@@ -66,14 +66,14 @@ final class SpawnSelectionGui implements ServerGuiManager.Screen {
             icons[i].setOnClickListener(v -> select(option));
             labels[i].setOnClickListener(v -> select(option));
         }
-        TextView title = label("ВЫБЕРИТЕ\nМЕСТО СПАВНА", 52, true);
+        TextView title = label("CHOOSE\nSPAWN LOCATION", 52, true);
         title.setBackgroundColor(Color.TRANSPARENT);
         title.setShadowLayer(3f, 1f, 2f, Color.BLACK);
         stage.place(title, 650, 320, 522, 148, 52);
-        ImageView logo = image(R.drawable.lr46_logotype, "LIVE RUSSIA");
+        ImageView logo = image(R.drawable.brevo_brand, "Brevo Mobile");
         stage.place(logo, 827, 612, 168, 81, 0);
-        apply = image(R.drawable.lr46_apply, "Выбрать место спавна");
-        applyLabel = label("Выбрать", 25, false);
+        apply = image(R.drawable.lr46_apply, "Choose spawn location");
+        applyLabel = label("Choose", 25, false);
         stage.place(apply, 1437, 493, 130, 148, 0);
         stage.place(applyLabel, 1272, 541, 146, 52, 25);
         apply.setOnClickListener(v -> submit());
@@ -111,7 +111,7 @@ final class SpawnSelectionGui implements ServerGuiManager.Screen {
         boolean ready = selected>0 && allowed[selected-1] && !submitting;
         apply.setImageResource(ready ? R.drawable.lr46_apply_active : R.drawable.lr46_apply);
         apply.setAlpha(ready ? 1f : .45f); applyLabel.setAlpha(ready ? 1f : .45f);
-        applyLabel.setText(submitting ? "Ожидание…" : "Выбрать");
+        applyLabel.setText(submitting ? "Please wait…" : "Choose");
         apply.setEnabled(ready); applyLabel.setEnabled(ready);
     }
     private void submit() {

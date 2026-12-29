@@ -58,13 +58,13 @@ class ServersAdapter(
             val bonus = server.bonusLabel?.trim().orEmpty()
             val region = server.region?.trim().orEmpty()
             binding.launcherServersItemName.text = server.serverName.orEmpty()
-            binding.lr42ServerStatus.text = if (!available) "НЕДОСТУПЕН" else region.ifBlank { "ДОСТУПЕН" }
+            binding.lr42ServerStatus.text = if (!available) "UNAVAILABLE" else region.ifBlank { "AVAILABLE" }
             binding.lr42ServerSignal.setColorFilter(if (available) 0xff21ca68.toInt() else 0xff9a9a9a.toInt())
             binding.lr42ServerBonus.text = bonus
             binding.lr42ServerBonus.visibility = if (available && bonus.isNotEmpty()) View.VISIBLE else View.GONE
             binding.lr42ServerPercent.text = if (available && server.maxPlayers > 0) "$percent%" else "—"
             binding.launcherServersItemProgress.setLoad(if (available) percent else 0, palette.fill)
-            binding.lr42ServerLoadLabel.text = if (available) "Загруженность:" else "Сервер выключен"
+            binding.lr42ServerLoadLabel.text = if (available) "Server load:" else "Server is offline"
             (binding.root as LrServerCardLayout).setAppearance(palette.start, palette.end, palette.border, selected, available && bonus.isNotEmpty())
             binding.root.isSelected = selected
             binding.root.isEnabled = available
@@ -72,9 +72,9 @@ class ServersAdapter(
             binding.root.alpha = if (available) 1f else .55f
             binding.root.contentDescription = buildString {
                 append(server.serverName.orEmpty())
-                if (selected) append(", выбран")
-                append(if (available) ", доступен" else ", недоступен")
-                if (available && server.maxPlayers > 0) append(", ${server.onlinePlayers} из ${server.maxPlayers}")
+                if (selected) append(", selected")
+                append(if (available) ", available" else ", unavailable")
+                if (available && server.maxPlayers > 0) append(", ${server.onlinePlayers} of ${server.maxPlayers}")
                 if (!server.description.isNullOrBlank()) append(", ${server.description}")
             }
         }

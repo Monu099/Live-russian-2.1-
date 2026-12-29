@@ -3,7 +3,7 @@
   "categories": [
     {
       "id": 0,
-      "title": "Все объекты",
+      "title": "All locations",
       "icon": "",
       "tint": "",
       "minZoom": 0,
@@ -13,7 +13,7 @@
     },
     {
       "id": 1,
-      "title": "Магазины",
+      "title": "Shops",
       "icon": "map_icon_product_shop",
       "tint": "",
       "minZoom": 900,
@@ -23,7 +23,7 @@
     },
     {
       "id": 2,
-      "title": "Госучреждения и фракции",
+      "title": "Government & factions",
       "icon": "map_icon_government",
       "tint": "",
       "minZoom": 0,
@@ -33,7 +33,7 @@
     },
     {
       "id": 3,
-      "title": "ОПГ",
+      "title": "Gangs",
       "icon": "map_icon_v97_opg",
       "tint": "",
       "minZoom": 650,
@@ -43,7 +43,7 @@
     },
     {
       "id": 4,
-      "title": "Общепит",
+      "title": "Food & drink",
       "icon": "map_icon_pizza",
       "tint": "",
       "minZoom": 900,
@@ -53,7 +53,7 @@
     },
     {
       "id": 5,
-      "title": "АЗС",
+      "title": "Gas stations",
       "icon": "map_icon_fuel_station",
       "tint": "",
       "minZoom": 650,
@@ -63,7 +63,7 @@
     },
     {
       "id": 6,
-      "title": "Автосалоны",
+      "title": "Car dealerships",
       "icon": "map_icon_car_shop",
       "tint": "",
       "minZoom": 650,
@@ -73,7 +73,7 @@
     },
     {
       "id": 7,
-      "title": "Предпринимательство",
+      "title": "Businesses",
       "icon": "map_icon_v97_business",
       "tint": "",
       "minZoom": 900,
@@ -83,7 +83,7 @@
     },
     {
       "id": 8,
-      "title": "Семья",
+      "title": "Families",
       "icon": "map_icon_v97_family",
       "tint": "",
       "minZoom": 650,
@@ -93,7 +93,7 @@
     },
     {
       "id": 9,
-      "title": "Банки и банкоматы",
+      "title": "Banks & ATMs",
       "icon": "map_icon_bank",
       "tint": "",
       "minZoom": 0,
@@ -103,7 +103,7 @@
     },
     {
       "id": 10,
-      "title": "Управление транспортом",
+      "title": "Vehicle services",
       "icon": "map_icon_scooter_rental",
       "tint": "",
       "minZoom": 900,
@@ -113,7 +113,7 @@
     },
     {
       "id": 11,
-      "title": "Работы",
+      "title": "Jobs",
       "icon": "map_icon_sawmill",
       "tint": "",
       "minZoom": 0,
@@ -123,7 +123,7 @@
     },
     {
       "id": 12,
-      "title": "Причалы",
+      "title": "Docks",
       "icon": "map_icon_v97_anchor",
       "tint": "",
       "minZoom": 650,
@@ -133,7 +133,7 @@
     },
     {
       "id": 13,
-      "title": "Недвижимость в продаже",
+      "title": "Property for sale",
       "icon": "map_icon_v99_house_sale",
       "tint": "#92E339",
       "minZoom": 1100,
@@ -143,7 +143,7 @@
     },
     {
       "id": 14,
-      "title": "Чужая недвижимость",
+      "title": "Other properties",
       "icon": "map_icon_v99_house_other",
       "tint": "#F05A59",
       "minZoom": 1100,
@@ -153,7 +153,7 @@
     },
     {
       "id": 15,
-      "title": "Своя недвижимость",
+      "title": "My properties",
       "icon": "map_icon_v99_house_own",
       "tint": "#36C9F0",
       "minZoom": 0,
@@ -163,7 +163,7 @@
     },
     {
       "id": 16,
-      "title": "Вокзалы",
+      "title": "Train stations",
       "icon": "map_icon_entrance",
       "tint": "",
       "minZoom": 0,
@@ -173,7 +173,7 @@
     },
     {
       "id": 17,
-      "title": "Задания",
+      "title": "Quests",
       "icon": "map_icon_v97_task",
       "tint": "",
       "minZoom": 0,
@@ -183,7 +183,7 @@
     },
     {
       "id": 18,
-      "title": "Казино",
+      "title": "Casino",
       "icon": "map_icon_casino",
       "tint": "",
       "minZoom": 650,
@@ -193,7 +193,7 @@
     },
     {
       "id": 19,
-      "title": "Автошкола",
+      "title": "Driving school",
       "icon": "map_icon_driving_school",
       "tint": "",
       "minZoom": 650,
@@ -203,7 +203,7 @@
     },
     {
       "id": 20,
-      "title": "Пункт выдачи заказов",
+      "title": "Pickup point",
       "icon": "map_icon_v97_parcel",
       "tint": "",
       "minZoom": 900,
@@ -213,7 +213,7 @@
     },
     {
       "id": 21,
-      "title": "Крафт",
+      "title": "Crafting",
       "icon": "map_icon_construction",
       "tint": "",
       "minZoom": 900,
@@ -223,7 +223,7 @@
     },
     {
       "id": 22,
-      "title": "Аукцион",
+      "title": "Auction",
       "icon": "map_icon_v97_auction",
       "tint": "",
       "minZoom": 900,
@@ -233,7 +233,7 @@
     },
     {
       "id": 23,
-      "title": "СТО и тюнинг",
+      "title": "Auto repair & tuning",
       "icon": "map_icon_tunning",
       "tint": "",
       "minZoom": 650,
@@ -243,7 +243,7 @@
     },
     {
       "id": 24,
-      "title": "Битва за контейнеры",
+      "title": "Container battle",
       "icon": "map_icon_v97_container",
       "tint": "",
       "minZoom": 650,
@@ -253,7 +253,7 @@
     },
     {
       "id": 25,
-      "title": "Ночной клуб",
+      "title": "Nightclub",
       "icon": "map_icon_v97_music",
       "tint": "",
       "minZoom": 900,
@@ -263,7 +263,7 @@
     },
     {
       "id": 26,
-      "title": "Компьютерный клуб",
+      "title": "Gaming cafe",
       "icon": "map_icon_v97_computer",
       "tint": "",
       "minZoom": 900,
@@ -273,7 +273,7 @@
     },
     {
       "id": 27,
-      "title": "Военкомат",
+      "title": "Military enlistment office",
       "icon": "map_icon_army",
       "tint": "",
       "minZoom": 650,
@@ -283,7 +283,7 @@
     },
     {
       "id": 28,
-      "title": "ЗАГС",
+      "title": "Civil registry office",
       "icon": "map_icon_v97_rings",
       "tint": "",
       "minZoom": 650,
@@ -293,7 +293,7 @@
     },
     {
       "id": 29,
-      "title": "Событие",
+      "title": "Event",
       "icon": "map_icon_v97_event",
       "tint": "",
       "minZoom": 900,
@@ -303,7 +303,7 @@
     },
     {
       "id": 30,
-      "title": "Эдово Драйв",
+      "title": "Edovo Drive",
       "icon": "map_icon_v97_wheel",
       "tint": "",
       "minZoom": 0,

@@ -50,7 +50,7 @@ class LoadingScreen : GUIWrapper {
                 GameLoadScreenBinding.inflate(LayoutInflater.from(activity), root, false)
             val context = requireNotNull(activity)
             val media = LrMediaBackground(context, R.drawable.lr40_lr_loading_poster,
-                R.raw.game_loading_screen_video, R.raw.liverussia_music_loading)
+                R.raw.game_loading_screen_video, R.raw.brevo_music_loading)
             (screen.binding!!.root as LrScaledLayout).setEdgeAnchored(true)
             (screen.binding!!.root as FrameLayout).addView(media, 0, FrameLayout.LayoutParams(-1, -1))
             return screen

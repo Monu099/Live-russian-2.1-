@@ -9,11 +9,11 @@ android {
     ndkVersion '27.2.12479018'
 
     defaultConfig {
-        applicationId "com.axiom.mobile"
+        applicationId "com.brevo.louncher"
         minSdk 26
         targetSdk 34
-        versionCode 220
-        versionName "0.8.2.116"
+        versionCode 221
+        versionName "0.8.2.117"
 
         multiDexEnabled true
 
